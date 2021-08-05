@@ -1,12 +1,16 @@
+# Wenn Spieler den Stock ausgewählt haben, erhalten sie ein Etikett.
+tag @a[nbt={SelectedItem:{tag:{EigDiZS.1Felder:true} } }] add EtiDiZS.1Ausgewaehlt
 
-tag @a[distance=..25,nbt={SelectedItem:{tag:{EigDiZS.1Felder:true} } }] add EtiDiZS.1Felder
+# Wenn Spieler den Stock gerade erst ausgewählt haben, wird ihnen der Auslöser-Wert und die Position gesetzt.
+scoreboard players set @a[tag=EtiDiZS.1Ausgewaehlt,tag=!EtiDiZS.1Auswahl] PZDiZS.1Ausl -99
+scoreboard players add @a[tag=EtiDiZS.1Ausgewaehlt,tag=!EtiDiZS.1Auswahl] PZDiZS.1Pos 0
 
-scoreboard players set @a[tag=EtiDiZS.1Felder,tag=!EtiDiZS.1Nachricht] PZDiZS.1Ausl -99
-scoreboard players add @a[tag=EtiDiZS.1Felder,tag=!EtiDiZS.1Nachricht] PZDiZS.1Pos 0
+# Wenn Spieler den Stock ausgewählt haben und irgend einen Auslöser angeklickt haben, wird die Auslöser-Funktion gestartet.
+execute as @a[tag=EtiDiZS.1Ausgewaehlt] unless entity @s[scores={PZDiZS.1Ausl=0}] run function direktzugriffsspeicher:v1ausloeser
 
-execute as @a[tag=EtiDiZS.1Felder] unless entity @s[scores={PZDiZS.1Ausl=0}] run function direktzugriffsspeicher:v1ausloeser
+# Es wird ein Etikett gegeben oder genommen, je nach dem ob man gerade Stock ausgewählt hat, oder nicht.
+tag @a[tag=EtiDiZS.1Ausgewaehlt,tag=!EtiDiZS.1Auswahl] add EtiDiZS.1Auswahl
+tag @a[tag=!EtiDiZS.1Ausgewaehlt,tag=EtiDiZS.1Auswahl] remove EtiDiZS.1Auswahl
 
-tag @a[tag=EtiDiZS.1Felder,tag=!EtiDiZS.1Nachricht] add EtiDiZS.1Nachricht
-tag @a[tag=!EtiDiZS.1Felder,tag=EtiDiZS.1Nachricht] remove EtiDiZS.1Nachricht
-
-tag @a[tag=EtiDiZS.1Felder] remove EtiDiZS.1Felder
+# Das Etikett wird wieder entfernt.
+tag @a[tag=EtiDiZS.1Ausgewaehlt] remove EtiDiZS.1Ausgewaehlt

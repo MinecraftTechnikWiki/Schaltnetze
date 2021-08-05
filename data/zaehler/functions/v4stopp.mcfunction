@@ -2,4 +2,4 @@
 scoreboard objectives remove PZZaehl.4Wert
 
 # Die Bossleiste wird entfernt.
-bossbar remove zaehler:v4countdown
+bossbar remove zaehler:v4rueckwaertszaehler
