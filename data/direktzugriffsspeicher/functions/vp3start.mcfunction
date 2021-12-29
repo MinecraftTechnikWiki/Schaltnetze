@@ -11,5 +11,5 @@ scoreboard players set @e[type=minecraft:chest_minecart,tag=EtiDiZS.p3GUI] PZDiZ
 scoreboard players set @e[type=minecraft:chest_minecart,tag=EtiDiZS.p3GUI] PZDiZS.p3Wert 0
 
 # Es wird eine Partikelwolke erzeugt, an deren Position ein Schild platziert wird, um den Wert der Felder in deren Anzeige-Namen speichern zu können.
-summon minecraft:area_effect_cloud ~ ~1 ~ {Duration:-1,Age:-2147483648,WaitTime:-2147483648,Particle:"minecraft:block minecraft:air",Tags:["EtiDiZS.p3Alle","EtiDiZS.p3Schild"]}
-execute at @e[type=minecraft:area_effect_cloud,tag=EtiDiZS.p3Schild] run setblock ~ ~ ~ minecraft:oak_sign[rotation=8] replace
+summon minecraft:marker ~ ~1 ~ {Tags:["EtiDiZS.p3Alle","EtiDiZS.p3Schild"]}
+execute at @e[type=minecraft:marker,tag=EtiDiZS.p3Schild] run setblock ~ ~ ~ minecraft:oak_sign[rotation=8] replace

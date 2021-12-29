@@ -7,7 +7,7 @@ scoreboard objectives remove PZDiZS.p2Felder
 clear @a #direktzugriffsspeicher:vp2menu{EigDiZS.p2Alle:true}
 
 # Das Schild an der Position der Partikelwolke wird wieder entfernt.
-execute at @e[type=minecraft:area_effect_cloud,tag=EtiDiZS.p2Schild] run setblock ~ ~ ~ minecraft:air replace
+execute at @e[type=minecraft:marker,tag=EtiDiZS.p2Schild] run setblock ~ ~ ~ minecraft:air replace
 
 # Damit die Güterlore nichts droppt, wird sie geleert.
 data remove entity @e[type=minecraft:chest_minecart,tag=EtiDiZS.p2GUI,sort=nearest,limit=1] Items
