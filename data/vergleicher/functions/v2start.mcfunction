@@ -1,4 +1,4 @@
-# Das Punktestand-Ziel wird erstellt
+# Das Punkte-Ziel wird erstellt
 scoreboard objectives add PZVergl.2Bool trigger ["Vergleicher.2: ",{"text":"Boolescher Wert der Variablen","bold":true}]
 
 summon minecraft:marker ~ ~1 ~ {CustomName:'{"text":"wahr","color":"green","bold":true}',Tags:["EtiVergl.2Alle","EtiVergl.2VERGLEICH"]}

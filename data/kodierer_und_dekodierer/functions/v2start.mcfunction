@@ -1,4 +1,4 @@
-# Punktestand-Ziel wird erstellt
+# Punkte-Ziel wird erstellt
 scoreboard objectives add PZKoDe.2Wert trigger ["Kodierer und Dekodierer.2: ",{"text":"Wert der Variable","bold":true}]
 
 # Interne Variablen für die Berechnung werden gesetzt

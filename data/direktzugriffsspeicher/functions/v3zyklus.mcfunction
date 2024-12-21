@@ -1,5 +1,5 @@
 # Wenn Spieler den Stock ausgewählt haben, erhalten sie ein Etikett.
-tag @a[nbt={SelectedItem:{tag:{EigDiZS.3Felder:true} } }] add EtiDiZS.3Ausgewaehlt
+execute as @a if items entity @s weapon.* *[minecraft:custom_data~{EigDiZS.3Felder:true}] run tag @s add EtiDiZS.3Ausgewaehlt
 
 # Wenn Spieler den Stock gerade erst ausgewählt haben, wird ihnen der Auslöser-Wert, die Position und die Dimension gesetzt.
 scoreboard players set @a[tag=EtiDiZS.3Ausgewaehlt,tag=!EtiDiZS.3Auswahl] PZDiZS.3Ausl -99

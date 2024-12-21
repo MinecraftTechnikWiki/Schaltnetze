@@ -1,8 +1,8 @@
 # Alle vorhandenen Felder werden um einen Block nach oben teleportiert.
 execute if entity @s[tag=EtiDiZS.p3FeldAnzahlDimension1Anheben,scores={PZDiZS.p3Felder=..63}] as @e[type=minecraft:armor_stand,tag=EtiDiZS.p3Alle,tag=EtiDiZS.p3Dimensionen] at @s run teleport @s ~ ~1 ~
 
-# Ein neues Feld in Form eines Rüstungsständer mit einer Shulkerkiste wird über dem Hauptfeld gespawnt und alle Felder bekommen ihre Position um eins erhöht.
-execute if entity @s[tag=EtiDiZS.p3FeldAnzahlDimension1Anheben,scores={PZDiZS.p3Felder=..63}] run summon minecraft:armor_stand ~ ~1.5 ~ {NoGravity:true,Small:true,Invisible:true,Marker:true,Tags:["EtiDiZS.p3Alle","EtiDiZS.p3Dimensionen","EtiDiZS.p3FeldDimension1","EtiDiZS.p3Dimension2Erhalten"],ArmorItems:[{},{},{},{id:"minecraft:red_shulker_box",Count:1b} ] }
+# Ein neues Feld in Form eines Rüstungsständer mit einer Shulker-Kiste wird über dem Hauptfeld gespawnt und alle Felder bekommen ihre Position um eins erhöht.
+execute if entity @s[tag=EtiDiZS.p3FeldAnzahlDimension1Anheben,scores={PZDiZS.p3Felder=..63}] run summon minecraft:armor_stand ~ ~1.5 ~ {NoGravity:true,Small:true,Invisible:true,Marker:true,Tags:["EtiDiZS.p3Alle","EtiDiZS.p3Dimensionen","EtiDiZS.p3FeldDimension1","EtiDiZS.p3Dimension2Erhalten"],ArmorItems:[{},{},{},{id:"minecraft:red_shulker_box",count:1} ] }
 execute if entity @s[tag=EtiDiZS.p3FeldAnzahlDimension1Anheben,scores={PZDiZS.p3Felder=..63}] run scoreboard players add @e[type=minecraft:armor_stand,tag=EtiDiZS.p3FeldDimension1] PZDiZS.p3Pos 1
 execute if entity @s[tag=EtiDiZS.p3FeldAnzahlDimension1Anheben,scores={PZDiZS.p3Felder=..63}] run scoreboard players operation @e[type=minecraft:armor_stand,tag=EtiDiZS.p3FeldDimension1,tag=EtiDiZS.p3Dimension2Erhalten] PZDiZS.p3Felder = #VarDiZS.p3Dimension2 PZDiZS.p3Felder
 tag @e[type=minecraft:armor_stand,tag=EtiDiZS.p3FeldDimension1,tag=EtiDiZS.p3Dimension2Erhalten] remove EtiDiZS.p3Dimension2Erhalten

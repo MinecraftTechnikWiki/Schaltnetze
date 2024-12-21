@@ -13,8 +13,8 @@ execute if entity @s[tag=EtiDiZS.p1WertVerringern] run scoreboard players remove
 execute if entity @s[tag=EtiDiZS.p1WertVerringern] run tellraw @a[distance=..25] ["Direktzugriffsspeicher.erweitert.1:\n",{"text":"Feld[","bold":true},{"score":{"name":"#VarDiZS.p1AktuellePosition","objective":"PZDiZS.p1Pos"},"bold":true,"color":"green"},{"text":"] - 1 = ","bold":true},{"score":{"name":"@e[type=minecraft:armor_stand,tag=EtiDiZS.p1Auswahl,sort=nearest,limit=1]","objective":"PZDiZS.p1Wert"},"bold":true,"color":"dark_purple"} ]
 
 # Wenn der Wert des Feldes geändert wurde, wird der Name des Feldes aktualisiert.
-execute at @e[type=minecraft:marker,tag=EtiDiZS.p1Schild] run data merge block ~ ~ ~ {Text1:'{"score":{"name":"@e[type=minecraft:armor_stand,tag=EtiDiZS.p1Auswahl,sort=nearest,limit=1]","objective":"PZDiZS.p1Wert"},"color":"dark_purple","bold":true}'}
-execute at @e[type=minecraft:marker,tag=EtiDiZS.p1Schild] run data modify entity @e[type=minecraft:armor_stand,tag=EtiDiZS.p1Auswahl,sort=nearest,limit=1] CustomName set from block ~ ~ ~ Text1
+execute at @e[type=minecraft:marker,tag=EtiDiZS.p1Schild] run data merge block ~ ~ ~ {front_text:{messages:['{"score":{"name":"@e[type=minecraft:armor_stand,tag=EtiDiZS.p1Auswahl,sort=nearest,limit=1]","objective":"PZDiZS.p1Wert"},"color":"dark_purple","bold":true}','""','""','""']} }
+execute at @e[type=minecraft:marker,tag=EtiDiZS.p1Schild] run data modify entity @e[type=minecraft:armor_stand,tag=EtiDiZS.p1Auswahl,sort=nearest,limit=1] CustomName set from block ~ ~ ~ front_text.messages[0]
 
 # Das Etikett zur Erkennung wird wieder entfernt.
 tag @e[type=minecraft:armor_stand,tag=EtiDiZS.p1Auswahl,sort=nearest,limit=1] remove EtiDiZS.p1Auswahl
