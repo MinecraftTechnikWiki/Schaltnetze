@@ -1,0 +1,38 @@
+# Erhöht die aktuelle Position der dritten Dimension um eins und falls die aktuelle Position der dritten Dimension über dem Maximum ist, wird sie wieder auf eins zurückgesetzt.
+execute if entity @s[tag=EtiDiZS.p3PositionAufsteigen] run scoreboard players add VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos 1
+execute if entity @s[tag=EtiDiZS.p3PositionAufsteigen] if score VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos > VarDiZS.p3Dimension3 PZDiZS.p3Felder run scoreboard players set VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos 1
+
+# Erhöht die aktuelle Position der zweiten Dimension um eins und falls die aktuelle Position der zweiten Dimension über dem Maximum ist, wird sie wieder auf eins zurückgesetzt.
+execute if entity @s[tag=EtiDiZS.p3PositionAufsteigen] if score VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos matches 1 run scoreboard players add VarDiZS.p3AktuellePositionDimension2 PZDiZS.p3Pos 1
+execute if entity @s[tag=EtiDiZS.p3PositionAufsteigen] if score VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos matches 1 if score VarDiZS.p3AktuellePositionDimension2 PZDiZS.p3Pos > VarDiZS.p3Dimension2 PZDiZS.p3Felder run scoreboard players set VarDiZS.p3AktuellePositionDimension2 PZDiZS.p3Pos 1
+
+# Falls die Position der zweiten Dimension aktuell auf eins gesetzt wurde, wird die Position der zweiten Dimension um eins erhöht und anschließend geprüft ob sie über das Maximum gelangt ist, dann wird sie auch auf eins zurükgesetzt.
+execute if entity @s[tag=EtiDiZS.p3PositionAufsteigen] if score VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos matches 1 if score VarDiZS.p3AktuellePositionDimension2 PZDiZS.p3Pos matches 1 run scoreboard players add VarDiZS.p3AktuellePositionDimension1 PZDiZS.p3Pos 1
+execute if entity @s[tag=EtiDiZS.p3PositionAufsteigen] if score VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos matches 1 if score VarDiZS.p3AktuellePositionDimension2 PZDiZS.p3Pos matches 1 if score VarDiZS.p3AktuellePositionDimension1 PZDiZS.p3Pos > @s PZDiZS.p3Felder run scoreboard players set VarDiZS.p3AktuellePositionDimension1 PZDiZS.p3Pos 1
+
+# Gibt die veränderten Positionen als tellraw-Nachrichten aus.
+execute if entity @s[tag=EtiDiZS.p3PositionAufsteigen] run tellraw @a[distance=..25] ["Direktzugriffsspeicher.erweitert.3:"]
+execute if entity @s[tag=EtiDiZS.p3PositionAufsteigen] if score VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos matches 1 if score VarDiZS.p3AktuellePositionDimension2 PZDiZS.p3Pos matches 1 run tellraw @a[distance=..25] ["",{text:"Feld.Position + 1 = ",bold:true},{score:{name:"VarDiZS.p3AktuellePositionDimension1",objective:"PZDiZS.p3Pos"},bold:true,color:"green"}]
+execute if entity @s[tag=EtiDiZS.p3PositionAufsteigen] if score VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos matches 1 run tellraw @a[distance=..25] ["",{text:"Feld[",bold:true},{score:{name:"VarDiZS.p3AktuellePositionDimension1",objective:"PZDiZS.p3Pos"},bold:true,color:"green"},{text:"].Position + 1 = ",bold:true},{score:{name:"VarDiZS.p3AktuellePositionDimension2",objective:"PZDiZS.p3Pos"},bold:true,color:"red"} ]
+execute if entity @s[tag=EtiDiZS.p3PositionAufsteigen] run tellraw @a[distance=..25] ["",{text:"Feld[",bold:true},{score:{name:"VarDiZS.p3AktuellePositionDimension1",objective:"PZDiZS.p3Pos"},bold:true,color:"green"},{text:"][",bold:true},{score:{name:"VarDiZS.p3AktuellePositionDimension2",objective:"PZDiZS.p3Pos"},bold:true,color:"red"},{text:"].Position + 1 = ",bold:true},{score:{name:"VarDiZS.p3AktuellePositionDimension3",objective:"PZDiZS.p3Pos"},bold:true,color:"blue"} ]
+
+# Gibt die aktuelle Position aus.
+execute if entity @s[tag=EtiDiZS.p3PositionAusgeben] run tellraw @a[distance=..25] ["Direktzugriffsspeicher.erweitert.3:\n",{text:"Feld[",bold:true},{score:{name:"VarDiZS.p3AktuellePositionDimension1",objective:"PZDiZS.p3Pos"},bold:true,color:"green"},{text:"][",bold:true},{score:{name:"VarDiZS.p3AktuellePositionDimension2",objective:"PZDiZS.p3Pos"},bold:true,color:"red"},{text:"].Position == ",bold:true},{score:{name:"VarDiZS.p3AktuellePositionDimension3",objective:"PZDiZS.p3Pos"},bold:true,color:"blue"} ]
+
+# Gibt die neue verringerte Position der zweiten Dimension aus.
+execute if entity @s[tag=EtiDiZS.p3PositionAbsteigen] run scoreboard players remove VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos 1
+execute if entity @s[tag=EtiDiZS.p3PositionAbsteigen] if score VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos matches ..0 run scoreboard players operation VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos = VarDiZS.p3Dimension3 PZDiZS.p3Felder
+
+# Gibt die neue verringerte Position der zweiten Dimension aus.
+execute if entity @s[tag=EtiDiZS.p3PositionAbsteigen] if score VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos = VarDiZS.p3Dimension3 PZDiZS.p3Felder run scoreboard players remove VarDiZS.p3AktuellePositionDimension2 PZDiZS.p3Pos 1
+execute if entity @s[tag=EtiDiZS.p3PositionAbsteigen] if score VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos = VarDiZS.p3Dimension3 PZDiZS.p3Felder if score VarDiZS.p3AktuellePositionDimension2 PZDiZS.p3Pos matches ..0 run scoreboard players operation VarDiZS.p3AktuellePositionDimension2 PZDiZS.p3Pos = VarDiZS.p3Dimension2 PZDiZS.p3Felder
+
+# Falls Position der zweiten Dimension wieder beim Ende ist, wird die Position der ersten Dimension um eins verringert, falls sie dann auch unter eins sein sollte, wird sie wieder auf das Ende gesetzt.
+execute if entity @s[tag=EtiDiZS.p3PositionAbsteigen] if score VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos = VarDiZS.p3Dimension3 PZDiZS.p3Felder if score VarDiZS.p3AktuellePositionDimension2 PZDiZS.p3Pos = VarDiZS.p3Dimension2 PZDiZS.p3Felder run scoreboard players remove VarDiZS.p3AktuellePositionDimension1 PZDiZS.p3Pos 1
+execute if entity @s[tag=EtiDiZS.p3PositionAbsteigen] if score VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos = VarDiZS.p3Dimension3 PZDiZS.p3Felder if score VarDiZS.p3AktuellePositionDimension2 PZDiZS.p3Pos = VarDiZS.p3Dimension2 PZDiZS.p3Felder if score VarDiZS.p3AktuellePositionDimension1 PZDiZS.p3Pos matches ..0 run scoreboard players operation VarDiZS.p3AktuellePositionDimension1 PZDiZS.p3Pos = @s PZDiZS.p3Felder
+
+# Gibt die veränderten Positionen als tellraw-Nachrichten aus.
+execute if entity @s[tag=EtiDiZS.p3PositionAbsteigen] run tellraw @a[distance=..25] ["Direktzugriffsspeicher.erweitert.3:"]
+execute if entity @s[tag=EtiDiZS.p3PositionAbsteigen] if score VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos = VarDiZS.p3Dimension3 PZDiZS.p3Felder if score VarDiZS.p3AktuellePositionDimension2 PZDiZS.p3Pos = VarDiZS.p3Dimension2 PZDiZS.p3Felder run tellraw @a[distance=..25] ["",{text:"Feld.Position - 1 = ",bold:true},{score:{name:"VarDiZS.p3AktuellePositionDimension1",objective:"PZDiZS.p3Pos"},bold:true,color:"green"}]
+execute if entity @s[tag=EtiDiZS.p3PositionAbsteigen] if score VarDiZS.p3AktuellePositionDimension3 PZDiZS.p3Pos = VarDiZS.p3Dimension3 PZDiZS.p3Felder run tellraw @a[distance=..25] ["",{text:"Feld[",bold:true},{score:{name:"VarDiZS.p3AktuellePositionDimension1",objective:"PZDiZS.p3Pos"},bold:true,color:"green"},{text:"].Position - 1 = ",bold:true},{score:{name:"VarDiZS.p3AktuellePositionDimension2",objective:"PZDiZS.p3Pos"},bold:true,color:"red"} ]
+execute if entity @s[tag=EtiDiZS.p3PositionAbsteigen] run tellraw @a[distance=..25] ["",{text:"Feld[",bold:true},{score:{name:"VarDiZS.p3AktuellePositionDimension1",objective:"PZDiZS.p3Pos"},bold:true,color:"green"},{text:"][",bold:true},{score:{name:"VarDiZS.p3AktuellePositionDimension2",objective:"PZDiZS.p3Pos"},bold:true,color:"red"},{text:"].Position - 1 = ",bold:true},{score:{name:"VarDiZS.p3AktuellePositionDimension3",objective:"PZDiZS.p3Pos"},bold:true,color:"blue"} ]

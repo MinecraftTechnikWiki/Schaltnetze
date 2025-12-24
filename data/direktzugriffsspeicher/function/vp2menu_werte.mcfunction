@@ -1,0 +1,4 @@
+# Die aktuelle Position wird zwischengespeichert und der Kopfteil der tellraw-Nachricht wird ausgegeben.
+tellraw @a[distance=..25] ["Direktzugriffsspeicher.erweitert.2:"]
+scoreboard players set VarDiZS.p2PositionAusgebenDimension1 PZDiZS.p2Pos 0
+function direktzugriffsspeicher:vp2menu_werte_dimension_1

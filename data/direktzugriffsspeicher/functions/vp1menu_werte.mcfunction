@@ -1,4 +1,0 @@
-# Eine Startpositions-Variable wird auf eins festgelegt und der Kopfteil der tellraw-Nachricht wird ausgegeben. Anschließend wird die Menü-Werte-Felder-Funktion geladen.
-scoreboard players set #VarDiZS.p1PositionAusgeben PZDiZS.p1Pos 1
-tellraw @a[distance=..25] ["Direktzugriffsspeicher.erweitert.1:"]
-function direktzugriffsspeicher:vp1menu_werte_felder
