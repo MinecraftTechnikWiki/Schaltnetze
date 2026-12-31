@@ -1,0 +1,2 @@
+# Der ausgewählte Eingang oder das Gewicht wird um die Schrittweite verändert.
+$data modify storage kuenstliches_neuron:v3daten "EigKNeur.3Neuron".$(Liste)[$(Index)] set compute default float {type:"minecraft:add",inputs:[{type:"minecraft:storage",storage:"kuenstliches_neuron:v3daten",path:'"EigKNeur.3Neuron".$(Liste)[$(Index)]'},{type:"minecraft:mul",inputs:[{type:"minecraft:storage",storage:"kuenstliches_neuron:v3daten",path:'"EigKNeur.3Neuron".Schritt'},$(Richtung)]}]}

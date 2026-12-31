@@ -8,4 +8,4 @@ execute as @n[type=minecraft:chest_minecart,tag=EtiDiZS.p1GUI] unless entity @s[
 # Das ausgewählte Feld erhält Leucht- und Partikeleffekte, um es sofort ausfindig machen zu können.
 execute as @e[type=minecraft:armor_stand,tag=EtiDiZS.p1Inhalt] unless score @s PZDiZS.p1Pos = VarDiZS.p1AktuellePosition PZDiZS.p1Pos run effect clear @s minecraft:glowing
 execute as @e[type=minecraft:armor_stand,tag=EtiDiZS.p1Inhalt] if score @s PZDiZS.p1Pos = VarDiZS.p1AktuellePosition PZDiZS.p1Pos run effect give @s minecraft:glowing 1 1
-execute as @e[type=minecraft:armor_stand,tag=EtiDiZS.p1Inhalt] if score @s PZDiZS.p1Pos = VarDiZS.p1AktuellePosition PZDiZS.p1Pos at @s run particle minecraft:block{block_state:{Name:"minecraft:lime_concrete"} } ~ ~1.1 ~ 0 0 0 0.1 1 normal @a[distance=..25]
+execute as @e[type=minecraft:armor_stand,tag=EtiDiZS.p1Inhalt] if score @s PZDiZS.p1Pos = VarDiZS.p1AktuellePosition PZDiZS.p1Pos at @s run particle minecraft:block{block_state:{id:"minecraft:lime_concrete"} } ~ ~1.1 ~ 0 0 0 0.1 1 normal @a[distance=..25]
